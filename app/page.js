@@ -17,7 +17,9 @@ async function getTotalContents() {
       return null;
     }
 
-    const total = Number(response.headers.get("x-pagination-total-rows") ?? NaN);
+    const total = Number(
+      response.headers.get("x-pagination-total-rows") ?? NaN,
+    );
     return Number.isInteger(total) ? total : null;
   } catch {
     return null;

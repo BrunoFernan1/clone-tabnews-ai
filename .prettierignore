@@ -1,0 +1,7 @@
+# Skills de agentes instaladas de terceiros (o hash fica em skills-lock.json)
+.agents/
+.claude/skills/
+skills-lock.json
+
+# Gerado pelo npm
+package-lock.json
