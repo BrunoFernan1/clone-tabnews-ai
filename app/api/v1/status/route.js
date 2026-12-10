@@ -3,6 +3,7 @@ import database from "../../../../infra/database";
 export async function GET() {
   const updatedAt = new Date().toISOString();
 
+  const versionResult = await database.query("SHOW server_version;");
   const maxConnectionsResult = await database.query("SHOW max_connections;");
   // Conta só as conexões com o banco da aplicação; sem o filtro, entrariam os
   // processos internos do Postgres, que também aparecem em pg_stat_activity.
@@ -14,7 +15,7 @@ export async function GET() {
     updated_at: updatedAt,
     dependencies: {
       database: {
-        version: "16.0",
+        version: versionResult.rows[0].server_version,
         max_connections: Number(maxConnectionsResult.rows[0].max_connections),
         opened_connections: openedConnectionsResult.rows[0].count,
       },
