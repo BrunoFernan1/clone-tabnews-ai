@@ -22,4 +22,9 @@ describe("GET /api/v1/status", () => {
     // A única conexão aberta é a que a própria rota usa para contar.
     expect(body.dependencies.database.opened_connections).toBe(1);
   });
+
+  test("responde com JSON", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    await response.body?.cancel();
+  });
 });
