@@ -49,7 +49,7 @@ export default function Home() {
       }}
     >
       <Confetti />
-      <h1>Em Construção</h1>
+      <h1>Em Breve</h1>
       <p>
         Estamos neste exato momento reconstruindo o Tabnews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
