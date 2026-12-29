@@ -2,6 +2,8 @@ import database from "../../../../infra/database";
 
 export async function GET() {
   const updatedAt = new Date().toISOString();
+  // Erro de propósito: variável não usada.
+  const databaseName = "local_db";
 
   const versionResult = await database.query("SHOW server_version;");
   const maxConnectionsResult = await database.query("SHOW max_connections;");
